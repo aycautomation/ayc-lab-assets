@@ -1,0 +1,184 @@
+trial,signal,setting,metric,value
+T1,kettle_temp_F,on any change,rows_per_day,64351
+T2,kettle_temp_F,discrete 1x noise,rows_per_day,20893
+T2,kettle_temp_F,discrete 1x noise,max_err_10s_avg,0.18
+T2,kettle_temp_F,discrete 2.5x noise,rows_per_day,4109
+T2,kettle_temp_F,discrete 2.5x noise,max_err_10s_avg,0.36
+T2,kettle_temp_F,discrete 5x noise,rows_per_day,262
+T2,kettle_temp_F,discrete 5x noise,max_err_10s_avg,0.82
+T3,kettle_temp_F,discrete 2.5x,rows_per_day,4109
+T3,kettle_temp_F,discrete 2.5x,worst_err_over_deadband,0.8
+T3,kettle_temp_F,discrete 2.5x,newest_row_lag_over_deadband,0.8
+T3,kettle_temp_F,analog 2.5x,rows_per_day,724
+T3,kettle_temp_F,analog 2.5x,worst_err_over_deadband,1.961
+T3,kettle_temp_F,analog 2.5x,newest_row_lag_over_deadband,3.0
+T5,kettle_temp_F,"discrete 2.5x, min 0 s",rows_per_day,4109
+T5,kettle_temp_F,"discrete 2.5x, min 0 s",shortest_gap_s,1
+T5,kettle_temp_F,"discrete 2.5x, min 0 s",max_err_10s_avg,0.36
+T5,kettle_temp_F,"discrete 2.5x, min 15 s",rows_per_day,3530
+T5,kettle_temp_F,"discrete 2.5x, min 15 s",shortest_gap_s,1
+T5,kettle_temp_F,"discrete 2.5x, min 15 s",max_err_10s_avg,0.76
+T5,kettle_temp_F,"discrete 2.5x, min 60 s",rows_per_day,1597
+T5,kettle_temp_F,"discrete 2.5x, min 60 s",shortest_gap_s,1
+T5,kettle_temp_F,"discrete 2.5x, min 60 s",max_err_10s_avg,1.0
+T7,kettle_temp_F,"on change, discrete 2.5x",rows_per_day,4109
+T7,kettle_temp_F,"on change, discrete 2.5x",max_err_10s_avg,0.36
+T7,kettle_temp_F,"periodic 5 s, discrete 2.5x",rows_per_day,1853
+T7,kettle_temp_F,"periodic 5 s, discrete 2.5x",max_err_10s_avg,0.56
+T7,kettle_temp_F,"periodic 15 s, discrete 2.5x",rows_per_day,797
+T7,kettle_temp_F,"periodic 15 s, discrete 2.5x",max_err_10s_avg,0.85
+T1,tank_level_pct,on any change,rows_per_day,77645
+T2,tank_level_pct,discrete 1x noise,rows_per_day,22365
+T2,tank_level_pct,discrete 1x noise,max_err_10s_avg,0.035
+T2,tank_level_pct,discrete 2.5x noise,rows_per_day,5709
+T2,tank_level_pct,discrete 2.5x noise,max_err_10s_avg,0.107
+T2,tank_level_pct,discrete 5x noise,rows_per_day,2696
+T2,tank_level_pct,discrete 5x noise,max_err_10s_avg,0.221
+T3,tank_level_pct,discrete 2.5x,rows_per_day,5709
+T3,tank_level_pct,discrete 2.5x,worst_err_over_deadband,0.96
+T3,tank_level_pct,discrete 2.5x,newest_row_lag_over_deadband,0.96
+T3,tank_level_pct,analog 2.5x,rows_per_day,787
+T3,tank_level_pct,analog 2.5x,worst_err_over_deadband,1.883
+T3,tank_level_pct,analog 2.5x,newest_row_lag_over_deadband,59.2
+T5,tank_level_pct,"discrete 2.5x, min 0 s",rows_per_day,5709
+T5,tank_level_pct,"discrete 2.5x, min 0 s",shortest_gap_s,1
+T5,tank_level_pct,"discrete 2.5x, min 0 s",max_err_10s_avg,0.107
+T5,tank_level_pct,"discrete 2.5x, min 15 s",rows_per_day,5294
+T5,tank_level_pct,"discrete 2.5x, min 15 s",shortest_gap_s,2
+T5,tank_level_pct,"discrete 2.5x, min 15 s",max_err_10s_avg,0.211
+T5,tank_level_pct,"discrete 2.5x, min 60 s",rows_per_day,1666
+T5,tank_level_pct,"discrete 2.5x, min 60 s",shortest_gap_s,3
+T5,tank_level_pct,"discrete 2.5x, min 60 s",max_err_10s_avg,0.787
+T7,tank_level_pct,"on change, discrete 2.5x",rows_per_day,5709
+T7,tank_level_pct,"on change, discrete 2.5x",max_err_10s_avg,0.107
+T7,tank_level_pct,"periodic 5 s, discrete 2.5x",rows_per_day,4394
+T7,tank_level_pct,"periodic 5 s, discrete 2.5x",max_err_10s_avg,0.179
+T7,tank_level_pct,"periodic 15 s, discrete 2.5x",rows_per_day,3361
+T7,tank_level_pct,"periodic 15 s, discrete 2.5x",max_err_10s_avg,0.369
+T1,flow_gpm,on any change,rows_per_day,41772
+T2,flow_gpm,discrete 1x noise,rows_per_day,10993
+T2,flow_gpm,discrete 1x noise,max_err_10s_avg,0.92
+T2,flow_gpm,discrete 2.5x noise,rows_per_day,1549
+T2,flow_gpm,discrete 2.5x noise,max_err_10s_avg,3.09
+T2,flow_gpm,discrete 5x noise,rows_per_day,152
+T2,flow_gpm,discrete 5x noise,max_err_10s_avg,5.5
+T3,flow_gpm,discrete 2.5x,rows_per_day,1549
+T3,flow_gpm,discrete 2.5x,worst_err_over_deadband,0.987
+T3,flow_gpm,discrete 2.5x,newest_row_lag_over_deadband,0.987
+T3,flow_gpm,analog 2.5x,rows_per_day,531
+T3,flow_gpm,analog 2.5x,worst_err_over_deadband,1.844
+T3,flow_gpm,analog 2.5x,newest_row_lag_over_deadband,32.88
+T5,flow_gpm,"discrete 2.5x, min 0 s",rows_per_day,1549
+T5,flow_gpm,"discrete 2.5x, min 0 s",shortest_gap_s,1
+T5,flow_gpm,"discrete 2.5x, min 0 s",max_err_10s_avg,3.09
+T5,flow_gpm,"discrete 2.5x, min 15 s",rows_per_day,1421
+T5,flow_gpm,"discrete 2.5x, min 15 s",shortest_gap_s,1
+T5,flow_gpm,"discrete 2.5x, min 15 s",max_err_10s_avg,5.55
+T5,flow_gpm,"discrete 2.5x, min 60 s",rows_per_day,789
+T5,flow_gpm,"discrete 2.5x, min 60 s",shortest_gap_s,2
+T5,flow_gpm,"discrete 2.5x, min 60 s",max_err_10s_avg,7.11
+T7,flow_gpm,"on change, discrete 2.5x",rows_per_day,1549
+T7,flow_gpm,"on change, discrete 2.5x",max_err_10s_avg,3.09
+T7,flow_gpm,"periodic 5 s, discrete 2.5x",rows_per_day,676
+T7,flow_gpm,"periodic 5 s, discrete 2.5x",max_err_10s_avg,4.87
+T7,flow_gpm,"periodic 15 s, discrete 2.5x",rows_per_day,340
+T7,flow_gpm,"periodic 15 s, discrete 2.5x",max_err_10s_avg,5.58
+T1,pressure_psi,on any change,rows_per_day,71218
+T2,pressure_psi,discrete 1x noise,rows_per_day,18219
+T2,pressure_psi,discrete 1x noise,max_err_10s_avg,0.22
+T2,pressure_psi,discrete 2.5x noise,rows_per_day,2903
+T2,pressure_psi,discrete 2.5x noise,max_err_10s_avg,0.61
+T2,pressure_psi,discrete 5x noise,rows_per_day,162
+T2,pressure_psi,discrete 5x noise,max_err_10s_avg,1.29
+T3,pressure_psi,discrete 2.5x,rows_per_day,2903
+T3,pressure_psi,discrete 2.5x,worst_err_over_deadband,0.933
+T3,pressure_psi,discrete 2.5x,newest_row_lag_over_deadband,0.933
+T3,pressure_psi,analog 2.5x,rows_per_day,731
+T3,pressure_psi,analog 2.5x,worst_err_over_deadband,1.891
+T3,pressure_psi,analog 2.5x,newest_row_lag_over_deadband,2.4
+T5,pressure_psi,"discrete 2.5x, min 0 s",rows_per_day,2903
+T5,pressure_psi,"discrete 2.5x, min 0 s",shortest_gap_s,1
+T5,pressure_psi,"discrete 2.5x, min 0 s",max_err_10s_avg,0.61
+T5,pressure_psi,"discrete 2.5x, min 15 s",rows_per_day,2666
+T5,pressure_psi,"discrete 2.5x, min 15 s",shortest_gap_s,1
+T5,pressure_psi,"discrete 2.5x, min 15 s",max_err_10s_avg,0.98
+T5,pressure_psi,"discrete 2.5x, min 60 s",rows_per_day,1415
+T5,pressure_psi,"discrete 2.5x, min 60 s",shortest_gap_s,1
+T5,pressure_psi,"discrete 2.5x, min 60 s",max_err_10s_avg,1.49
+T7,pressure_psi,"on change, discrete 2.5x",rows_per_day,2903
+T7,pressure_psi,"on change, discrete 2.5x",max_err_10s_avg,0.61
+T7,pressure_psi,"periodic 5 s, discrete 2.5x",rows_per_day,1172
+T7,pressure_psi,"periodic 5 s, discrete 2.5x",max_err_10s_avg,0.89
+T7,pressure_psi,"periodic 15 s, discrete 2.5x",rows_per_day,470
+T7,pressure_psi,"periodic 15 s, discrete 2.5x",max_err_10s_avg,1.22
+T1,motor_current_A,on any change,rows_per_day,68744
+T2,motor_current_A,discrete 1x noise,rows_per_day,17406
+T2,motor_current_A,discrete 1x noise,max_err_10s_avg,0.31
+T2,motor_current_A,discrete 2.5x noise,rows_per_day,2847
+T2,motor_current_A,discrete 2.5x noise,max_err_10s_avg,0.78
+T2,motor_current_A,discrete 5x noise,rows_per_day,107
+T2,motor_current_A,discrete 5x noise,max_err_10s_avg,1.71
+T3,motor_current_A,discrete 2.5x,rows_per_day,2847
+T3,motor_current_A,discrete 2.5x,worst_err_over_deadband,0.9
+T3,motor_current_A,discrete 2.5x,newest_row_lag_over_deadband,0.9
+T3,motor_current_A,analog 2.5x,rows_per_day,673
+T3,motor_current_A,analog 2.5x,worst_err_over_deadband,1.885
+T3,motor_current_A,analog 2.5x,newest_row_lag_over_deadband,41.9
+T5,motor_current_A,"discrete 2.5x, min 0 s",rows_per_day,2847
+T5,motor_current_A,"discrete 2.5x, min 0 s",shortest_gap_s,1
+T5,motor_current_A,"discrete 2.5x, min 0 s",max_err_10s_avg,0.78
+T5,motor_current_A,"discrete 2.5x, min 15 s",rows_per_day,2579
+T5,motor_current_A,"discrete 2.5x, min 15 s",shortest_gap_s,1
+T5,motor_current_A,"discrete 2.5x, min 15 s",max_err_10s_avg,1.35
+T5,motor_current_A,"discrete 2.5x, min 60 s",rows_per_day,1307
+T5,motor_current_A,"discrete 2.5x, min 60 s",shortest_gap_s,1
+T5,motor_current_A,"discrete 2.5x, min 60 s",max_err_10s_avg,1.98
+T7,motor_current_A,"on change, discrete 2.5x",rows_per_day,2847
+T7,motor_current_A,"on change, discrete 2.5x",max_err_10s_avg,0.78
+T7,motor_current_A,"periodic 5 s, discrete 2.5x",rows_per_day,1250
+T7,motor_current_A,"periodic 5 s, discrete 2.5x",max_err_10s_avg,1.2
+T7,motor_current_A,"periodic 15 s, discrete 2.5x",rows_per_day,522
+T7,motor_current_A,"periodic 15 s, discrete 2.5x",max_err_10s_avg,1.62
+T1,ph,on any change,rows_per_day,64356
+T2,ph,discrete 1x noise,rows_per_day,21698
+T2,ph,discrete 1x noise,max_err_10s_avg,0.017
+T2,ph,discrete 2.5x noise,rows_per_day,2716
+T2,ph,discrete 2.5x noise,max_err_10s_avg,0.046
+T2,ph,discrete 5x noise,rows_per_day,209
+T2,ph,discrete 5x noise,max_err_10s_avg,0.092
+T3,ph,discrete 2.5x,rows_per_day,2716
+T3,ph,discrete 2.5x,worst_err_over_deadband,1.0
+T3,ph,discrete 2.5x,newest_row_lag_over_deadband,1.0
+T3,ph,analog 2.5x,rows_per_day,724
+T3,ph,analog 2.5x,worst_err_over_deadband,1.958
+T3,ph,analog 2.5x,newest_row_lag_over_deadband,2.2
+T5,ph,"discrete 2.5x, min 0 s",rows_per_day,2716
+T5,ph,"discrete 2.5x, min 0 s",shortest_gap_s,1
+T5,ph,"discrete 2.5x, min 0 s",max_err_10s_avg,0.046
+T5,ph,"discrete 2.5x, min 15 s",rows_per_day,2452
+T5,ph,"discrete 2.5x, min 15 s",shortest_gap_s,2
+T5,ph,"discrete 2.5x, min 15 s",max_err_10s_avg,0.084
+T5,ph,"discrete 2.5x, min 60 s",rows_per_day,1307
+T5,ph,"discrete 2.5x, min 60 s",shortest_gap_s,2
+T5,ph,"discrete 2.5x, min 60 s",max_err_10s_avg,0.103
+T7,ph,"on change, discrete 2.5x",rows_per_day,2716
+T7,ph,"on change, discrete 2.5x",max_err_10s_avg,0.046
+T7,ph,"periodic 5 s, discrete 2.5x",rows_per_day,1148
+T7,ph,"periodic 5 s, discrete 2.5x",max_err_10s_avg,0.058
+T7,ph,"periodic 15 s, discrete 2.5x",rows_per_day,479
+T7,ph,"periodic 15 s, discrete 2.5x",max_err_10s_avg,0.088
+T4,ramp,discrete 0.5,rows_per_hour,72
+T4,ramp,discrete 0.5,newest_row_lag,0.49
+T4,ramp,analog 0.5,rows_per_hour,6
+T4,ramp,analog 0.5,newest_row_lag,8.99
+T6,pressure_psi,"discrete 2.0 psi, max 60 s",rows_per_day,1440
+T6,pressure_psi,"discrete 2.0 psi, max 300 s",rows_per_day,288
+T6,pressure_psi,"discrete 2.0 psi, max 900 s",rows_per_day,96
+T6,pressure_psi,"discrete 2.0 psi, max 3600 s",rows_per_day,24
+T7,flow_gpm,on change,worst_start_delay_s,0
+T7,flow_gpm,periodic 5 s,worst_start_delay_s,3
+T7,flow_gpm,periodic 15 s,worst_start_delay_s,8
+T8,any,quality flips every 5 s,rows_per_day,17280
+R,all six,on any change,rows_per_day,388086
+R,all six,recipe,rows_per_day,19833
+R,all six,recipe,cut_pct,94.89
