@@ -1,0 +1,180 @@
+{
+  "tags": [
+    {
+      "tags": [
+        {
+          "tags": [],
+          "parameters": {
+            "Prefix": {
+              "value": "P4",
+              "dataType": "String"
+            }
+          },
+          "typeId": "Pump",
+          "tagType": "UdtInstance",
+          "name": "P4"
+        },
+        {
+          "tags": [],
+          "parameters": {
+            "Prefix": {
+              "value": "P3",
+              "dataType": "String"
+            }
+          },
+          "typeId": "Pump",
+          "tagType": "UdtInstance",
+          "name": "P3"
+        },
+        {
+          "tags": [
+            {
+              "tags": [
+                {
+                  "alarms": [
+                    {
+                      "setpointA": 1750,
+                      "name": "Overspeed"
+                    }
+                  ],
+                  "tagType": "AtomicTag",
+                  "name": "Speed"
+                }
+              ],
+              "typeId": "Motor",
+              "tagType": "UdtInstance",
+              "name": "Drive"
+            }
+          ],
+          "parameters": {
+            "Prefix": {
+              "value": "P2",
+              "dataType": "String"
+            }
+          },
+          "typeId": "Pump",
+          "tagType": "UdtInstance",
+          "name": "P2"
+        },
+        {
+          "tags": [
+            {
+              "engUnit": "bar",
+              "tagType": "AtomicTag",
+              "name": "Pressure"
+            }
+          ],
+          "parameters": {
+            "Prefix": {
+              "value": "P1",
+              "dataType": "String"
+            }
+          },
+          "typeId": "Pump",
+          "tagType": "UdtInstance",
+          "name": "P1"
+        }
+      ],
+      "tagType": "Folder",
+      "name": "Station"
+    },
+    {
+      "tags": [
+        {
+          "tags": [
+            {
+              "engUnit": "gpm",
+              "dataType": "Float4",
+              "tagType": "AtomicTag",
+              "name": "Flow"
+            },
+            {
+              "historyEnabled": true,
+              "engUnit": "psi",
+              "dataType": "Float4",
+              "tagType": "AtomicTag",
+              "name": "Pressure"
+            },
+            {
+              "parameters": {
+                "Prefix": {
+                  "value": {
+                    "binding": "{Prefix}_M",
+                    "bindType": "parameter"
+                  },
+                  "dataType": "String"
+                }
+              },
+              "typeId": "Motor",
+              "tagType": "UdtInstance",
+              "name": "Drive"
+            }
+          ],
+          "parameters": {
+            "Prefix": {
+              "value": "",
+              "dataType": "String"
+            }
+          },
+          "tagType": "UdtType",
+          "name": "Pump"
+        },
+        {
+          "tags": [
+            {
+              "alarms": [
+                {
+                  "priority": "High",
+                  "setpointA": 50,
+                  "mode": "BelowValue",
+                  "name": "Stalled"
+                },
+                {
+                  "priority": "Medium",
+                  "setpointA": 1850,
+                  "mode": "AboveValue",
+                  "name": "Overspeed"
+                }
+              ],
+              "opcItemPath": {
+                "binding": "ns=1;s=[{Device}]{Prefix}_Speed",
+                "bindType": "parameter"
+              },
+              "engUnit": "RPM",
+              "valueSource": "opc",
+              "dataType": "Float4",
+              "tagType": "AtomicTag",
+              "name": "Speed"
+            },
+            {
+              "opcItemPath": {
+                "binding": "ns=1;s=[{Device}]{Prefix}_Run",
+                "bindType": "parameter"
+              },
+              "valueSource": "opc",
+              "dataType": "Boolean",
+              "tagType": "AtomicTag",
+              "name": "Running"
+            }
+          ],
+          "parameters": {
+            "Prefix": {
+              "value": "",
+              "dataType": "String"
+            },
+            "Device": {
+              "value": "DemoPLC",
+              "dataType": "String"
+            }
+          },
+          "tagType": "UdtType",
+          "name": "Motor"
+        }
+      ],
+      "tagType": "Folder",
+      "name": "_types_"
+    }
+  ],
+  "tagType": "Provider",
+  "name": ""
+}

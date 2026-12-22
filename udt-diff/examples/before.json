@@ -1,0 +1,162 @@
+{
+  "name": "",
+  "tagType": "Provider",
+  "tags": [
+    {
+      "name": "_types_",
+      "tagType": "Folder",
+      "tags": [
+        {
+          "name": "Motor",
+          "tagType": "UdtType",
+          "parameters": {
+            "Device": {
+              "dataType": "String",
+              "value": "DemoPLC"
+            },
+            "Prefix": {
+              "dataType": "String",
+              "value": ""
+            }
+          },
+          "tags": [
+            {
+              "name": "Running",
+              "tagType": "AtomicTag",
+              "dataType": "Boolean",
+              "valueSource": "opc",
+              "opcItemPath": {
+                "bindType": "parameter",
+                "binding": "ns=1;s=[{Device}]{Prefix}_Run"
+              }
+            },
+            {
+              "name": "Speed",
+              "tagType": "AtomicTag",
+              "dataType": "Float4",
+              "valueSource": "opc",
+              "engUnit": "RPM",
+              "opcItemPath": {
+                "bindType": "parameter",
+                "binding": "ns=1;s=[{Device}]{Prefix}_Speed"
+              },
+              "alarms": [
+                {
+                  "name": "Overspeed",
+                  "mode": "AboveValue",
+                  "setpointA": 1900,
+                  "priority": "Medium"
+                },
+                {
+                  "name": "Stalled",
+                  "mode": "BelowValue",
+                  "setpointA": 50,
+                  "priority": "High"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Pump",
+          "tagType": "UdtType",
+          "parameters": {
+            "Prefix": {
+              "dataType": "String",
+              "value": ""
+            }
+          },
+          "tags": [
+            {
+              "name": "Drive",
+              "tagType": "UdtInstance",
+              "typeId": "Motor",
+              "parameters": {
+                "Prefix": {
+                  "dataType": "String",
+                  "value": {
+                    "bindType": "parameter",
+                    "binding": "{Prefix}_M"
+                  }
+                }
+              }
+            },
+            {
+              "name": "Pressure",
+              "tagType": "AtomicTag",
+              "dataType": "Float4",
+              "engUnit": "psi",
+              "historyEnabled": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Station",
+      "tagType": "Folder",
+      "tags": [
+        {
+          "name": "P1",
+          "tagType": "UdtInstance",
+          "typeId": "Pump",
+          "parameters": {
+            "Prefix": {
+              "dataType": "String",
+              "value": "P1"
+            }
+          },
+          "tags": []
+        },
+        {
+          "name": "P2",
+          "tagType": "UdtInstance",
+          "typeId": "Pump",
+          "parameters": {
+            "Prefix": {
+              "dataType": "String",
+              "value": "P2"
+            }
+          },
+          "tags": [
+            {
+              "name": "Drive",
+              "tagType": "UdtInstance",
+              "typeId": "Motor",
+              "tags": [
+                {
+                  "name": "Speed",
+                  "tagType": "AtomicTag",
+                  "alarms": [
+                    {
+                      "name": "Overspeed",
+                      "setpointA": 1750
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "P3",
+          "tagType": "UdtInstance",
+          "typeId": "Pump",
+          "parameters": {
+            "Prefix": {
+              "dataType": "String",
+              "value": "P3"
+            }
+          },
+          "tags": [
+            {
+              "name": "Pressure",
+              "tagType": "AtomicTag",
+              "historyEnabled": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
