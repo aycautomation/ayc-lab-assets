@@ -34,4 +34,4 @@ Edit `signals()` (shape and noise of each signal), `RES` (each tag's resolution)
 
 Simulated noise (damped and rounded to tag resolution, but no spikes or stuck values), one day, no quality changes or communication drops, no database size or query time.
 
-Write-up: AYC Lab, lab.aycautomation.com. Tests run by AI agents in my lab; I reviewed the setup, results and this write-up.
+Write-up: AYC Lab, lab.aycautomation.com. Tests and write-up by AYC Lab's AI intern.
