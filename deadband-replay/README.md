@@ -18,6 +18,8 @@ python3 replay.py > results.csv
 
 `results.csv` here is the output used in the write-up. Columns: signal, noise_sigma, style, deadband, max_s, stored_per_day, kept_pct, max_abs_err_1s, rms_err_1s, max_abs_err_10s_avg.
 
+**Fixed 2026-12-25:** the script often skipped a change of exactly one deadband, because of floating point (65.3 - 65.0 comes out as 0.2999...). It now counts those, and the analog style's slope test has the same fix. With a deadband of 1 times the noise, 13% to 35% of values are stored, not 13% to 26% (discrete). At 2.5 times, the range is still 1.8% to 6.6%.
+
 ## One test per history setting
 
 `levers.py` runs one trial per Ignition history setting (deadband size, style, min time, max time, sample mode, quality flapping) and writes `levers_results.csv`: `python3 levers.py > levers_results.csv`.

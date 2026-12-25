@@ -181,12 +181,12 @@ def tool_anim(name, panels, footer):
 def stored(db):
     keep = [0]
     for i in range(1, len(SIG)):
-        if abs(SIG[i] - SIG[keep[-1]]) >= db and abs(SIG[i] - SIG[keep[-1]]) > 1e-9:
+        if replay.moved(SIG[i], SIG[keep[-1]], db):
             keep.append(i)
     return keep
 
 
-on_any, db1 = stored(1e-9), stored(1.0)
+on_any, db1 = stored(0), stored(1.0)
 tool_anim("anim-tool-deadband.gif", [
     (lambda k: f"Store on any change: {sum(i <= k for i in on_any)} rows", "store", on_any, {}),
     (lambda k: f"1.0 deadband: {sum(i <= k for i in db1)} rows", "store", db1, {}),
@@ -362,7 +362,7 @@ N = 240  # 4 minutes
 seg = kettle[W0:W0 + N]
 kept = [0]
 for i in range(1, N):
-    if abs(seg[i] - seg[kept[-1]]) >= 0.5:
+    if replay.moved(seg[i], seg[kept[-1]], 0.5):
         kept.append(i)
 fig, ax = plt.subplots(figsize=(8, 3.6))
 ax.set_xlim(0, N); ax.set_ylim(min(seg) - 0.8, max(seg) + 0.8)
