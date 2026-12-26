@@ -70,11 +70,20 @@ def signals(seed=19):
     return {k: quantize(v, RES[k]) for k, v in raw.items()}
 
 
+EPS = 1e-9  # floating point: 65.3 - 65.0 comes out as 0.2999..., but it is a change of 0.3
+
+
+def moved(v, ref, db):
+    """True if v is at least one deadband from ref. A change of exactly one deadband counts, as it does in
+    Ignition (E002, run 1); db=0 means any change."""
+    return abs(v - ref) > EPS and abs(v - ref) >= db - EPS
+
+
 def discrete(vals, db, max_s):
     rec = [(0, vals[0])]
     for t in range(1, len(vals)):
         lt, lv = rec[-1]
-        if abs(vals[t] - lv) >= db or t - lt >= max_s:
+        if moved(vals[t], lv, db) or t - lt >= max_s:
             rec.append((t, vals[t]))
     return rec
 
@@ -89,7 +98,7 @@ def analog(vals, db, max_s):
         dt = t - t0
         up, dn = (vals[t] + db - v0) / dt, (vals[t] - db - v0) / dt
         nhi, nlo = min(hi, up), max(lo, dn)
-        if nlo > nhi or dt >= max_s:
+        if nlo > nhi + EPS or dt >= max_s:  # a corridor that closes to exactly one line still fits
             # store the previous point (end of the corridor), restart from it
             rec.append(prev if prev[0] != t0 else (t, vals[t]))
             t0, v0 = rec[-1]
@@ -140,7 +149,7 @@ def main():
                 db = round(s * mult, 4)
                 max_s = 900
                 if mult == 0:  # deadband 0 = store on any change of the (rounded) value
-                    rec = discrete(vals, 1e-9, max_s)
+                    rec = discrete(vals, 0, max_s)
                 else:
                     rec = (discrete if style == "discrete" else analog)(vals, db, max_s)
                 rb = rebuild(rec, DAY, "discrete" if mult == 0 else style)

@@ -35,7 +35,7 @@ def discrete_full(vals, db, min_s=0, max_s=900, every=1):
     ref, pending = vals[0], None
     for t in range(every, len(vals), every):
         v = vals[t]
-        if abs(v - ref) >= db and abs(v - ref) > 1e-9:
+        if replay.moved(v, ref, db):
             ref, pending = v, (t, v)
         last = rec[-1][0]
         if pending and t - last >= min_s:
@@ -74,7 +74,7 @@ def main():
 
     for name, vals in sig.items():
         s = SIGMA[name]
-        base = discrete_full(vals, 1e-9)
+        base = discrete_full(vals, 0)
         row("T1", name, "on any change", "rows_per_day", len(base))
         for mult in (1, 2.5, 5):
             rec = discrete_full(vals, s * mult)
@@ -126,7 +126,7 @@ def main():
     row("T8", "any", "quality flips every 5 s", "rows_per_day", len(range(0, DAY, 5)))
 
     # R recipe: discrete 2.5x noise, min 0, max 900 s, on change; vs store on any change; summed over six signals
-    tot_base = sum(len(discrete_full(v, 1e-9)) for v in sig.values())
+    tot_base = sum(len(discrete_full(v, 0)) for v in sig.values())
     tot_rec = sum(len(discrete_full(v, SIGMA[n] * 2.5)) for n, v in sig.items())
     row("R", "all six", "on any change", "rows_per_day", tot_base)
     row("R", "all six", "recipe", "rows_per_day", tot_rec)
